@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Durga Suthar — UX Researcher & Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1c1208;--clay:#c4622d;--clay2:#8b3a1a;--sand:#f5ede0;
+  --warm:#ede3d4;--muted:#7a6a58;--light:#faf6f0;--border:rgba(196,98,45,0.15);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--ink);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;background:rgba(250,246,240,0.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--clay);letter-spacing:0.04em;text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;font-size:0.78rem;font-weight:500;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--clay)}
+.nav-cta{background:var(--clay)!important;color:white!important;padding:0.5rem 1.2rem;border-radius:2px}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 0.9fr;padding-top:64px}
+.hero-left{background:var(--ink);padding:5rem 4rem 4rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero-left::after{content:'';position:absolute;bottom:-80px;right:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(196,98,45,0.18) 0%,transparent 65%);pointer-events:none}
+.hero-eyebrow{font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--clay);margin-bottom:1.8rem;font-weight:500;display:flex;align-items:center;gap:0.8rem}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--clay)}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,6vw,5.5rem);color:var(--sand);line-height:0.95;margin-bottom:0.3rem;font-weight:600}
+.hero-name-italic{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,6vw,5.5rem);color:var(--clay);line-height:0.95;margin-bottom:2rem;font-style:italic;font-weight:400}
+.hero-desc{font-size:1rem;line-height:1.85;color:rgba(245,237,224,0.65);max-width:400px;margin-bottom:2.5rem;font-weight:300}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:0.5rem;background:var(--clay);color:white;padding:0.9rem 2rem;border-radius:2px;text-decoration:none;font-size:0.82rem;font-weight:500;letter-spacing:0.06em;transition:background 0.2s}
+.btn-primary:hover{background:var(--clay2)}
+.btn-outline{display:inline-flex;align-items:center;gap:0.5rem;border:1px solid rgba(245,237,224,0.3);color:rgba(245,237,224,0.8);padding:0.9rem 2rem;border-radius:2px;text-decoration:none;font-size:0.82rem;font-weight:500;letter-spacing:0.06em;transition:all 0.2s}
+.btn-outline:hover{border-color:var(--clay);color:var(--clay)}
+.hero-right{background:var(--warm);display:flex;flex-direction:column;justify-content:flex-end;padding:4rem 3rem}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:2.5rem}
+.stat{background:var(--sand);padding:2rem 1.5rem}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--clay);line-height:1}
+.stat-label{font-size:0.72rem;color:var(--muted);margin-top:0.4rem;text-transform:uppercase;letter-spacing:0.08em}
+.hero-domains{display:flex;flex-wrap:wrap;gap:0.5rem}
+.domain-tag{font-size:0.72rem;padding:0.35rem 0.85rem;border:1px solid var(--border);color:var(--muted);border-radius:2px;letter-spacing:0.04em}
+
+/* ── SECTION BASE ── */
+section{padding:6rem 3rem}
+.section-eyebrow{font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--clay);margin-bottom:0.8rem;font-weight:500;display:flex;align-items:center;gap:0.7rem}
+.section-eyebrow::after{content:'';display:block;width:32px;height:1px;background:var(--clay)}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.1;margin-bottom:3rem;color:var(--ink)}
+
+/* ── ABOUT ── */
+.about{background:var(--light)}
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:5rem;align-items:start}
+.about-body{font-size:1rem;line-height:1.9;color:#3a2e22;font-weight:300}
+.about-body p+p{margin-top:1.2rem}
+.about-body strong{color:var(--clay);font-weight:500}
+.skills-panel{display:flex;flex-direction:column;gap:1.8rem}
+.skill-group-name{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem}
+.skill-pills{display:flex;flex-wrap:wrap;gap:0.4rem}
+.pill{font-size:0.75rem;padding:0.32rem 0.85rem;background:var(--warm);color:var(--ink);border:1px solid var(--border);border-radius:2px}
+.pill.hot{background:var(--clay);color:white;border-color:var(--clay)}
+.pill.ai{background:#1a3a2a;color:#7ecba8;border-color:#2d5c42}
+
+/* ── PORTFOLIO ── */
+.portfolio{background:var(--ink);padding:6rem 0}
+.portfolio .section-eyebrow{color:var(--clay);padding:0 3rem}
+.portfolio .section-title{color:var(--sand);padding:0 3rem}
+
+/* filter tabs */
+.filter-bar{display:flex;gap:0.5rem;padding:0 3rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.filter-btn{font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.4rem 1rem;border:1px solid rgba(245,237,224,0.2);color:rgba(245,237,224,0.5);background:none;cursor:pointer;border-radius:2px;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.filter-btn.active,.filter-btn:hover{border-color:var(--clay);color:var(--clay)}
+
+.projects-mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.proj{position:relative;overflow:hidden;cursor:pointer;background:#2a1f14}
+.proj.wide{grid-column:span 2}
+.proj.tall{grid-row:span 2}
+.proj img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s ease,opacity 0.4s;opacity:0.72;min-height:280px}
+.proj:hover img{transform:scale(1.06);opacity:0.45}
+.proj-overlay{position:absolute;inset:0;padding:1.8rem;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,rgba(20,12,4,0.92) 0%,transparent 55%);transition:background 0.3s}
+.proj:hover .proj-overlay{background:linear-gradient(to top,rgba(196,98,45,0.75) 0%,rgba(20,12,4,0.55) 100%)}
+.proj-cat{font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--clay);margin-bottom:0.35rem;font-weight:500}
+.proj:hover .proj-cat{color:rgba(255,255,255,0.8)}
+.proj-name{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:white;line-height:1.15;font-weight:600}
+.proj-blurb{font-size:0.78rem;color:rgba(255,255,255,0.72);margin-top:0.5rem;line-height:1.65;max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+.proj:hover .proj-blurb{max-height:100px}
+.proj-link{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.72rem;color:white;text-decoration:none;margin-top:0.7rem;opacity:0;transition:opacity 0.3s;letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,0.4);padding-bottom:1px;width:fit-content}
+.proj:hover .proj-link{opacity:1}
+
+/* ── EXPERIENCE ── */
+.experience{background:var(--warm)}
+.timeline{display:flex;flex-direction:column}
+.tl-item{display:grid;grid-template-columns:160px 1fr;gap:3rem;padding:2.5rem 0;border-bottom:1px solid var(--border);position:relative}
+.tl-item:last-child{border-bottom:none}
+.tl-date{font-size:0.78rem;color:var(--muted);line-height:1.6;padding-top:0.2rem;font-style:italic}
+.tl-dot{position:absolute;left:155px;top:2.9rem;width:9px;height:9px;border-radius:50%;background:var(--clay);border:2px solid var(--warm);box-shadow:0 0 0 2px var(--clay)}
+.tl-role{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--ink);margin-bottom:0.15rem;font-weight:600}
+.tl-org{font-size:0.78rem;color:var(--clay);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:0.8rem;font-weight:500}
+.tl-desc{font-size:0.9rem;line-height:1.85;color:#4a3a2a;margin-bottom:0.8rem;font-weight:300}
+.tl-tags{display:flex;flex-wrap:wrap;gap:0.35rem}
+.tl-tag{font-size:0.7rem;padding:0.22rem 0.65rem;background:rgba(196,98,45,0.1);color:var(--clay2);border-radius:2px;letter-spacing:0.04em}
+
+/* ── CONTACT ── */
+.contact{background:var(--clay);text-align:center;padding:5rem 3rem}
+.contact-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,6vw,4rem);color:white;margin:1rem 0 0.8rem;line-height:1;font-weight:600}
+.contact-title em{font-style:italic;opacity:0.85}
+.contact-sub{color:rgba(255,255,255,0.75);font-size:0.95rem;margin-bottom:2.5rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.cl{display:inline-flex;align-items:center;gap:0.5rem;padding:0.8rem 1.8rem;border:1.5px solid rgba(255,255,255,0.45);color:white;text-decoration:none;font-size:0.8rem;letter-spacing:0.07em;text-transform:uppercase;border-radius:2px;transition:all 0.2s}
+.cl:hover,.cl.primary{background:white;color:var(--clay);border-color:white}
+.cl.primary:hover{background:var(--sand)}
+.contact-info{color:rgba(255,255,255,0.55);font-size:0.82rem;letter-spacing:0.04em}
+.contact-info a{color:rgba(255,255,255,0.75);text-decoration:none}
+
+footer{background:var(--ink);color:rgba(245,237,224,0.3);text-align:center;padding:1.5rem;font-size:0.75rem;letter-spacing:0.08em}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero-left>*{animation:fadeUp 0.75s ease both}
+.hero-left>*:nth-child(1){animation-delay:0.05s}
+.hero-left>*:nth-child(2){animation-delay:0.15s}
+.hero-left>*:nth-child(3){animation-delay:0.15s}
+.hero-left>*:nth-child(4){animation-delay:0.25s}
+.hero-left>*:nth-child(5){animation-delay:0.4s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">DS</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">UX Researcher &amp; Designer · 5 Years Experience</p>
+    <h1 class="hero-name">Durga</h1>
+    <h1 class="hero-name-italic">Suthar.</h1>
+    <p class="hero-desc">I bridge the gap between people and products — through field research, empathy, and design strategy that is accessible, culturally resonant, and human at its core.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">View My Work →</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years experience</div></div>
+      <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Projects delivered</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Industry domains</div></div>
+      <div class="stat"><div class="stat-num">NID</div><div class="stat-label">Postgraduate</div></div>
+    </div>
+    <div class="hero-domains">
+      <span class="domain-tag">Healthcare</span>
+      <span class="domain-tag">Government</span>
+      <span class="domain-tag">NGO &amp; Social Impact</span>
+      <span class="domain-tag">Play &amp; Game Design</span>
+      <span class="domain-tag">Craft Systems</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="section-eyebrow">About me</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title">Research-led design,<br>rooted in the real world.</h2>
+      <div class="about-body">
+        <p>I'm a UX Researcher and Designer with nearly <strong>5 years of professional experience</strong> working across healthcare, government, and craft-based ecosystems — with a foundational specialisation in Toy &amp; Game Design from the <strong>National Institute of Design, Ahmedabad</strong>.</p>
+        <p>My work starts in the field — listening, observing, and asking honest questions. I've conducted ethnographic research with artisan communities in Kachchh, led usability testing for global pharma platforms at <strong>Indegene</strong>, and driven government-scale UX initiatives at <strong>NID</strong> including the PM Vishwakarma Yojana and Rashtrapati Bhavan ceremonial design.</p>
+        <p>I believe that <strong>meaningful design emerges from deep understanding</strong> — not assumptions. I bring that conviction to every project, whether I'm mapping user journeys, facilitating co-design workshops, or building accessibility standards from scratch.</p>
+        <p>Currently exploring <strong>AI-assisted research workflows</strong> and accessibility-first design systems to stay at the leading edge of the field.</p>
+      </div>
+    </div>
+    <div class="skills-panel">
+      <div>
+        <div class="skill-group-name">Core research methods</div>
+        <div class="skill-pills">
+          <span class="pill hot">Usability Testing</span>
+          <span class="pill hot">Contextual Inquiry</span>
+          <span class="pill">Ethnographic Research</span>
+          <span class="pill">User Interviews</span>
+          <span class="pill">Affinity Mapping</span>
+          <span class="pill">Journey Mapping</span>
+          <span class="pill">SUS Scoring</span>
+          <span class="pill">Survey Design</span>
+          <span class="pill">Persona Creation</span>
+          <span class="pill">Info Architecture</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-name">Design tools</div>
+        <div class="skill-pills">
+          <span class="pill hot">Figma</span>
+          <span class="pill hot">Adobe XD</span>
+          <span class="pill">Miro</span>
+          <span class="pill">Illustrator</span>
+          <span class="pill">Photoshop</span>
+          <span class="pill">InDesign</span>
+          <span class="pill">Fusion 360</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-name">AI &amp; research tech</div>
+        <div class="skill-pills">
+          <span class="pill ai">Figma AI</span>
+          <span class="pill ai">Dovetail</span>
+          <span class="pill ai">Maze AI</span>
+          <span class="pill ai">Otter.ai</span>
+          <span class="pill ai">ChatGPT / Claude</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-name">Languages</div>
+        <div class="skill-pills">
+          <span class="pill">English (Professional)</span>
+          <span class="pill">Hindi (Fluent)</span>
+          <span class="pill">Gujarati (Native)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="work" class="portfolio">
+  <div class="section-eyebrow">Selected work</div>
+  <h2 class="section-title">Projects across research,<br>design &amp; play.</h2>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProjects('all',this)">All work</button>
+    <button class="filter-btn" onclick="filterProjects('ux',this)">UX Research</button>
+    <button class="filter-btn" onclick="filterProjects('design',this)">Product Design</button>
+    <button class="filter-btn" onclick="filterProjects('play',this)">Play &amp; Game</button>
+    <button class="filter-btn" onclick="filterProjects('craft',this)">Craft &amp; Culture</button>
+  </div>
+
+  <div class="projects-mosaic" id="projectGrid">
+
+    <!-- 1. Indegene -->
+    <div class="proj wide" data-cat="ux">
+      <img src="https://static.wixstatic.com/media/acb190_56ed52cbb2694aacbdc1d077aa997411~mv2.jpg/v1/fill/w_760,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Pfizer_edited.jpg" alt="Indegene Healthcare UX">
+      <div class="proj-overlay">
+        <div class="proj-cat">UX Research &amp; Design · Healthcare</div>
+        <div class="proj-name">Indegene — Healthcare UX</div>
+        <div class="proj-blurb">Designed enterprise digital experiences for Pfizer, BD, Incyte &amp; Eli Lilly. Built a WCAG 2.1 Accessibility Playbook adopted across multiple product teams. Conducted heuristic evaluations, usability testing &amp; journey mapping at scale.</div>
+        <a href="https://durgasuthar2196.wixsite.com/my-site-1/single-project" class="proj-link" target="_blank">View case study ↗</a>
+      </div>
+    </div>
+
+    <!-- 2. Gov & Us -->
+    <div class="proj" data-cat="ux">
+      <img src="https://static.wixstatic.com/media/acb190_f5a9fe67837f493d9df2ea09486d82e8~mv2.png/v1/fill/w_959,h_540,al_c,q_90,enc_avif,quality_auto/24.png" alt="Government UX Research">
+      <div class="proj-overlay">
+        <div class="proj-cat">UX Research · Government &amp; Citizens</div>
+        <div class="proj-name">Government &amp; Us</div>
+        <div class="proj-blurb">A deep UX research study exploring the relationship between citizens and government services — understanding awareness gaps, trust barriers &amp; civic engagement through interviews and field research.</div>
+        <a href="https://durgasuthar2196.wixsite.com/my-site-1/copy-of-adhd" class="proj-link" target="_blank">View case study ↗</a>
+      </div>
+    </div>
+
+    <!-- 3. Elemento -->
+    <div class="proj" data-cat="play design">
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/404/5451a9102374621.Y3JvcCwxMjY1LDk5MCw2NSww.jpg" alt="Elemento Game Design">
+      <div class="proj-overlay">
+        <div class="proj-cat">Game Design · Digital Platform</div>
+        <div class="proj-name">Elemento</div>
+        <div class="proj-blurb">Redesigned Chinese Checkers into a cooperative digital game for 1–5 players, featuring elemental tribes, crystal mechanics &amp; a doomsday clock. Full UX process: secondary research → wireframing → UI components → prototyping.</div>
+        <a href="https://durgasuthar2196.wixsite.com/my-site-1/elemento" class="proj-link" target="_blank">View case study ↗</a>
+      </div>
+    </div>
+
+    <!-- 4. ADHD -->
+    <div class="proj wide" data-cat="design ux">
+      <img src="https://static.wixstatic.com/media/acb190_435f567fec694dd3a65695d448b1322e~mv2.jpg/v1/crop/x_0,y_0,w_4032,h_2486/fill/w_741,h_457,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/abc.jpg" alt="ADHD Inclusive Play Space">
+      <div class="proj-overlay">
+        <div class="proj-cat">Inclusive Design · Healthcare Research · NID</div>
+        <div class="proj-name">Inclusive Play Space for ADHD Children</div>
+        <div class="proj-blurb">Designed an inclusive play environment for the BM Institute of Mental Health, Ahmedabad. Field research across 4 age groups, user observation, ideation &amp; space design principles tailored to ADHD behavioural patterns.</div>
+        <a href="https://durgasuthar2196.wixsite.com/my-site-1/adhd" class="proj-link" target="_blank">View case study ↗</a>
+      </div>
+    </div>
+
+    <!-- 5. Kala Cotton -->
+    <div class="proj" data-cat="craft design">
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/404/0d72d2101095731.Y3JvcCwxMTAwLDg2MCwwLDE5.jpg" alt="Kala Cotton">
+      <div class="proj-overlay">
+        <div class="proj-cat">Design Research · Craft Systems · Khamir NGO</div>
+        <div class="proj-name">Kala Cotton</div>
+        <div class="proj-blurb">Ethnographic documentation of Kala cotton — from seed to fabric. Research, visual storytelling &amp; communication design to empower Kachchh artisan communities and connect them with contemporary markets.</div>
+        <a href="https://www.behance.net/gallery/101095731/KALA-COTTON" class="proj-link" target="_blank">View on Behance ↗</a>
+      </div>
+    </div>
+
+    <!-- 6. Cotton to Fabric -->
+    <div class="proj" data-cat="craft">
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/404/5a2f8d101096413.Y3JvcCwxMDg5LDg1MSwwLDIx.jpg" alt="Cotton to Fabric">
+      <div class="proj-overlay">
+        <div class="proj-cat">Communication Design · Khamir NGO</div>
+        <div class="proj-name">Cotton to Fabric</div>
+        <div class="proj-blurb">Visual documentation system tracing the journey from raw cotton to finished textile — designed to educate, preserve craft knowledge and engage new audiences with traditional textile processes.</div>
+        <a href="https://www.behance.net/gallery/101096413/COTTON-TO-FABRIC" class="proj-link" target="_blank">View on Behance ↗</a>
+      </div>
+    </div>
+
+    <!-- 7. Launch Game -->
+    <div class="proj" data-cat="play">
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/404/0681d387036739.5f350117b9220.png" alt="Launch Game">
+      <div class="proj-overlay">
+        <div class="proj-cat">Board Game Design · NID</div>
+        <div class="proj-name">Launch: Race to Space</div>
+        <div class="proj-blurb">A competitive board game about space exploration — making STEM concepts engaging and joyful for young players through strategic mechanics and visual storytelling.</div>
+        <a href="https://www.behance.net/gallery/87036739/LAUNCH-a-game-to-race-to-the-space" class="proj-link" target="_blank">View on Behance ↗</a>
+      </div>
+    </div>
+
+    <!-- 8. Inclusive Play Space NID -->
+    <div class="proj" data-cat="design">
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/404/5b4f91101750539.Y3JvcCwxMjY2LDk5MSw2NSww.jpg" alt="Inclusive Play Space">
+      <div class="proj-overlay">
+        <div class="proj-cat">Space Design · Inclusive Design · NID</div>
+        <div class="proj-name">Inclusive Play Space</div>
+        <div class="proj-blurb">Universal design of a play environment accessible to children of all abilities — balancing sensory, physical and social needs through research-led spatial design thinking.</div>
+        <a href="https://www.behance.net/gallery/101750539/Inclusive-Play-Space-Design" class="proj-link" target="_blank">View on Behance ↗</a>
+      </div>
+    </div>
+
+    <!-- 9. Exploring Crafts -->
+    <div class="proj wide" data-cat="craft">
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/404/f55a08102331437.Y3JvcCwyMTU4LDE2ODgsNDIyLDA.jpg" alt="Exploring Crafts">
+      <div class="proj-overlay">
+        <div class="proj-cat">Field Research · Craft Communities · Khamir NGO</div>
+        <div class="proj-name">Exploring Crafts</div>
+        <div class="proj-blurb">In-depth contextual research into craft processes, artisan communities and market dynamics across Gujarat — surfacing insights to inform sustainable product design and community-led innovation.</div>
+        <a href="https://www.behance.net/gallery/102331437/EXPLORING-CRAFTS" class="proj-link" target="_blank">View on Behance ↗</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="experience">
+  <div class="section-eyebrow">Experience &amp; Education</div>
+  <h2 class="section-title">A career built on<br>curiosity &amp; fieldwork.</h2>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-date">Apr 2025 – Present</div>
+      <div class="tl-dot"></div>
+      <div>
+        <div class="tl-role">Senior Project Associate</div>
+        <div class="tl-org">National Institute of Design (NID)</div>
+        <p class="tl-desc">Leading end-to-end UX research and design for institutional and government-scale projects. Key initiatives include PM Vishwakarma Yojana, official ceremonial design for Rashtrapati Bhavan, and product development with Odisha artisan communities. Mentoring junior designers and facilitating co-creation workshops across multidisciplinary teams.</p>
+        <div class="tl-tags"><span class="tl-tag">Government UX</span><span class="tl-tag">Co-creation Workshops</span><span class="tl-tag">Artisan Research</span><span class="tl-tag">Team Mentorship</span><span class="tl-tag">Institutional Design</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Apr 2022 – Dec 2024</div>
+      <div class="tl-dot"></div>
+      <div>
+        <div class="tl-role">UI/UX Designer</div>
+        <div class="tl-org">Indegene Pvt. Ltd.</div>
+        <p class="tl-desc">Delivered user-centred digital experiences for global healthcare clients including Pfizer, BD, Incyte and Eli Lilly. Developed an Accessibility Playbook (WCAG 2.1), conducted heuristic evaluations, usability testing and journey mapping. Presented research findings to senior stakeholders across 3+ enterprise platforms, directly influencing product decisions.</p>
+        <div class="tl-tags"><span class="tl-tag">Healthcare UX</span><span class="tl-tag">WCAG 2.1</span><span class="tl-tag">Usability Testing</span><span class="tl-tag">Pharma Clients</span><span class="tl-tag">Figma</span><span class="tl-tag">Adobe XD</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Nov 2020 – Apr 2022</div>
+      <div class="tl-dot"></div>
+      <div>
+        <div class="tl-role">Design Researcher</div>
+        <div class="tl-org">Khamir (NGO), Kachchh</div>
+        <p class="tl-desc">Conducted ethnographic field research within artisan communities in Kachchh, translating observations into sustainable product design and communication systems. Created the Kala Cotton documentation series and a sustainable leather product range. Bridged artisans and contemporary consumers through design-led empowerment and storytelling.</p>
+        <div class="tl-tags"><span class="tl-tag">Ethnographic Research</span><span class="tl-tag">Craft Systems</span><span class="tl-tag">Communication Design</span><span class="tl-tag">Sustainable Design</span><span class="tl-tag">Community Empowerment</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">2018 – 2020</div>
+      <div class="tl-dot"></div>
+      <div>
+        <div class="tl-role">Master of Design — Toy &amp; Game Design</div>
+        <div class="tl-org">National Institute of Design (NID), Ahmedabad</div>
+        <p class="tl-desc">Specialised in play experience design, inclusive design and human-centred product development. Projects include Elemento (cooperative digital game), ADHD inclusive play space for BM Institute of Mental Health, Launch board game and Inclusive Play Space design.</p>
+        <div class="tl-tags"><span class="tl-tag">Play Design</span><span class="tl-tag">Inclusive Design</span><span class="tl-tag">Prototyping</span><span class="tl-tag">Game Mechanics</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">2018</div>
+      <div class="tl-dot"></div>
+      <div>
+        <div class="tl-role">Internship — Product Designer</div>
+        <div class="tl-org">Khamir (NGO), Kachchh · 6 months</div>
+        <p class="tl-desc">First exposure to field-based design research in artisan communities — laying the foundation for a career in human-centred, culturally sensitive design practice.</p>
+        <div class="tl-tags"><span class="tl-tag">Product Design</span><span class="tl-tag">Field Research</span><span class="tl-tag">Craft Communities</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">2014 – 2018</div>
+      <div class="tl-dot"></div>
+      <div>
+        <div class="tl-role">Bachelor of Design — Craft &amp; Design</div>
+        <div class="tl-org">MSU Gaekwad Institute of Design, Baroda</div>
+        <p class="tl-desc">Foundation in traditional craft systems, visual communication and product design. Developed a multidisciplinary design perspective rooted in materials, culture and community.</p>
+        <div class="tl-tags"><span class="tl-tag">Craft Systems</span><span class="tl-tag">Visual Communication</span><span class="tl-tag">Product Design</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="section-eyebrow" style="color:rgba(255,255,255,0.5);justify-content:center">Get in touch</div>
+  <h2 class="contact-title">Let's work<br><em>together.</em></h2>
+  <p class="contact-sub">Open to UX Research and Design roles where research depth, cultural sensitivity and human-centred thinking genuinely matter.</p>
+  <div class="contact-links">
+    <a href="mailto:durgasuthar2196@gmail.com" class="cl primary">durgasuthar2196@gmail.com</a>
+    <a href="https://www.linkedin.com/in/durga-suthar-ba569015a/" class="cl" target="_blank">LinkedIn ↗</a>
+    <a href="https://www.behance.net/durgasuthar1" class="cl" target="_blank">Behance ↗</a>
+  </div>
+  <p class="contact-info">📞 &nbsp;<a href="tel:9904337095">9904337095</a></p>
+</section>
+
+<footer>© 2026 Durga Suthar &nbsp;·&nbsp; UX Researcher &amp; Designer &nbsp;·&nbsp; NID Postgraduate</footer>
+
+<script>
+function filterProjects(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.proj').forEach(p => {
+    const cats = p.dataset.cat || '';
+    if (cat === 'all' || cats.includes(cat)) {
+      p.style.display = 'block';
+    } else {
+      p.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>
